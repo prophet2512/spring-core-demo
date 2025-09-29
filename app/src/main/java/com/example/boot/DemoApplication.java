@@ -3,6 +3,9 @@ package com.example.boot;
 import com.example.boot.counter.CounterBean;
 import com.example.boot.counter.PrototypeCounterBean;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.core.env.ConfigurableEnvironment;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.support.ResourcePropertySource;
 
 public class DemoApplication {
     public static void main(String[] args) throws Exception{
@@ -11,19 +14,25 @@ public class DemoApplication {
 
             // Actually performs the refresh
             ctx.refresh();*/
-        try (var ctx = new AnnotationConfigApplicationContext(AppConfig.class)){
+        try (var ctx = new AnnotationConfigApplicationContext()){
 
+            ctx.scan("com.example.boot");
+            ConfigurableEnvironment env = ctx.getEnvironment();
+            env.getPropertySources().addLast(
+                    new ResourcePropertySource(new ClassPathResource("application.properties"))
+            );
+            ctx.refresh();
 
             VoucherServiceBoot voucherServiceBoot = ctx.getBean(VoucherServiceBoot.class);
             ConcurrentRedeemService concurrentRedeemService = ctx.getBean(ConcurrentRedeemService.class);
-            RedeemServiceAtomic redeemServiceAtomic = ctx.getBean(RedeemServiceAtomic.class);
+            //RedeemServiceAtomic redeemServiceAtomic = ctx.getBean(RedeemServiceAtomic.class);
 
             voucherServiceBoot.createVoucher("v1", 100);
             System.out.println("Fetched "+ voucherServiceBoot.getVoucher("v1"));
 
             System.out.println("\n--- Running atomic redeem demo (pure Spring) ---");
             concurrentRedeemService.simulateSafe();
-            redeemServiceAtomic.atomicRedeem();
+            //redeemServiceAtomic.atomicRedeem();
         }
 
 //        try (var ctx = new AnnotationConfigApplicationContext()){

@@ -35,11 +35,11 @@ public class AppConfig {
      * Must be static when declared in @Configuration so it gets created early.
      * This loads classpath:application.properties so @Value("${...}") works.
      */
-    @Bean
+    /*@Bean
     public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
         PropertySourcesPlaceholderConfigurer pspc = new PropertySourcesPlaceholderConfigurer();
         pspc.setLocation(new ClassPathResource("application.properties"));
         return pspc;
-    }
+    }*/
 
 }
