@@ -25,6 +25,8 @@ dependencies {
     implementation("org.springframework:spring-context:$springVersion")
     implementation("org.slf4j:slf4j-simple:2.0.9")
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+
+    implementation("jakarta.annotation:jakarta.annotation-api:2.1.1")
 }
 
 testing {

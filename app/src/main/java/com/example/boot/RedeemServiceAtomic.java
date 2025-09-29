@@ -1,5 +1,7 @@
 package com.example.boot;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ExecutorService;
@@ -9,7 +11,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @Component
 public class RedeemServiceAtomic {
 
-    private final AtomicBoolean redeemed = new AtomicBoolean(false);
+    @Autowired
+    @Value("${atomic.boolean}")
+    private boolean initialValue;
+
+    private final AtomicBoolean redeemed = new AtomicBoolean(initialValue);
 
     public void atomicRedeem() throws InterruptedException{
         ExecutorService ex = Executors.newFixedThreadPool(10);
