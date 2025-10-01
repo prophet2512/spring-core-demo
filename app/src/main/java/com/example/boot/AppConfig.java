@@ -2,10 +2,6 @@ package com.example.boot;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
-import org.springframework.core.io.ClassPathResource;
-
-import java.util.concurrent.atomic.AtomicBoolean;
 
 @Configuration
 public class AppConfig {

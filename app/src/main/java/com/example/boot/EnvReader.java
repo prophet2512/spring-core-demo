@@ -9,7 +9,7 @@ import org.springframework.core.env.Environment;
  * More granular and provides more control over the application environment variables
  * in case there is some more logic required while initialising these values, we can
  * also add the logic related to which environment is being served and which application
- * .properties needs to be picked. 
+ * .properties needs to be picked.
  */
 @Component
 public class EnvReader {

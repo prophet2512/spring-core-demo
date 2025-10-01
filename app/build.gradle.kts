@@ -22,9 +22,17 @@ repositories {
 dependencies {
     // This dependency is used by the application.
     implementation(libs.guava)
-    implementation("org.springframework:spring-context:$springVersion")
     implementation("org.slf4j:slf4j-simple:2.0.9")
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+
+    implementation("org.springframework:spring-context:$springVersion")
+    implementation("org.springframework:spring-webmvc:$springVersion")
+    implementation("jakarta.servlet:jakarta.servlet-api:6.0.0") // for servlet API
+    implementation("org.eclipse.jetty:jetty-server:11.0.20")
+    implementation("org.eclipse.jetty:jetty-servlet:11.0.20")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
+
+    implementation("org.slf4j:slf4j-simple:2.0.9")
 
     implementation("jakarta.annotation:jakarta.annotation-api:2.1.1")
 }
